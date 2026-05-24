@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard-half", "id": "bb1", "top": 227.4, "left": -390.8, "attrs": {} },
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 28.8, "left": -33.56, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": 129.6,
+      "left": -363.3,
+      "rotate": 270,
+      "attrs": { "temperature": "25", "humidity": "41" }
+    },
+    { "type": "wokwi-gas-sensor", "id": "gas1", "top": 89.1, "left": -415.4, "attrs": {} },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay1",
+      "top": 18.6,
+      "left": -406.4,
+      "rotate": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -45.6,
+      "left": -209.4,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-rgb-led",
+      "id": "rgb1",
+      "top": -24.8,
+      "left": -142.9,
+      "attrs": { "common": "cathode" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:3V3", "bb1:tp.25", "red", [ "h-9.45", "v201.6" ] ],
+    [ "esp:GND.1", "bb1:tn.25", "black", [ "h-9.45", "v86.4" ] ],
+    [ "bb1:tp.14", "relay1:VCC", "red", [ "v0" ] ],
+    [ "bb1:tn.15", "relay1:GND", "black", [ "v0" ] ],
+    [ "bb1:tn.16", "bz1:1", "black", [ "v0" ] ],
+    [ "bb1:tn.21", "rgb1:COM", "black", [ "v0" ] ],
+    [ "bb1:tp.9", "dht1:VCC", "red", [ "v0" ] ],
+    [ "bb1:tn.10", "dht1:GND", "black", [ "v0" ] ],
+    [ "bb1:tp.11", "gas1:VCC", "red", [ "v0" ] ],
+    [ "bb1:tn.12", "gas1:GND", "black", [ "v0" ] ],
+    [ "esp:26", "dht1:SDA", "white", [ "h-19.05", "v67.2" ] ],
+    [ "esp:35", "gas1:AOUT", "white", [ "h0" ] ],
+    [ "esp:32", "rgb1:R", "white", [ "h-105.45" ] ],
+    [ "esp:33", "rgb1:G", "white", [ "h-86.25" ] ],
+    [ "esp:25", "rgb1:B", "white", [ "v0", "h-76.65" ] ],
+    [ "esp:27", "bz1:2", "white", [ "h0" ] ],
+    [ "esp:14", "relay1:IN", "white", [ "h-163.05", "v-124.8" ] ]
+  ],
+  "dependencies": {}
+}
